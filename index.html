@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Restaurant Menu</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font --><style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Main background: Black */
+            background-color: #000000; 
+            color: #ffffff; /* General text in white */
+        }
+        .section-divider {
+            height: 1px;
+            /* Light grey divider */
+            background: linear-gradient(to right, rgba(255,255,255,0.1), rgba(229, 57, 53, 0.5), rgba(255,255,255,0.1));
+        }
+        /* Styles for the bottom icon navigation bar (New) */
+        .nav-icon-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #9CA3AF; /* Default Grey 400 */
+            width: 25%;
+            height: 100%;
+            transition: color 0.2s ease, transform 0.2s ease;
+            text-decoration: none;
+            padding: 4px 0;
+            line-height: 1;
+        }
+
+        .nav-icon-link:hover, .nav-icon-link:focus {
+            color: #E53935; /* Vibrant Red on hover/focus */
+            transform: scale(1.05);
+        }
+        
+        /* SVG styles removed as we now use emojis */
+        
+        .item-line {
+            display: flex;
+            align-items: flex-start; /* Align elements to the start of the line */
+            padding: 1.5rem 0;
+            /* Very dark grey bottom border for subtle contrast */
+            border-bottom: 1px dashed rgba(255,255,255,0.1);
+            gap: 1rem; /* Space between text and image */
+        }
+        .item-line:last-child {
+            border-bottom: none;
+        }
+        /* Ensures the text container occupies the remaining space and does not shrink */
+        .item-line .text-content {
+            flex-grow: 1;
+            flex-shrink: 1; 
+            min-width: 0; 
+        }
+        /* Ensures the image maintains its fixed size and does not shrink */
+        .item-line .image-container {
+            flex-shrink: 0; 
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-100">
+
+    <div id="app" class="min-h-screen">
+
+        <!-- Fixed Anchor Navigation (TOP BAR - NEW STRUCTURE with Hamburger Menu) -->
+        <nav class="bg-gray-900 shadow-inner sticky top-0 z-20 py-3">
+            <div class="max-w-4xl mx-auto px-4 flex justify-between items-center">
+                
+                <!-- Main Page Button (Left Side) -->
+                <a id="main-page-button" href="https://carlosalbertojimenez834-dotcom.github.io/family-bar-restaurant/" 
+                   target="_blank" 
+                   class="bg-[#E53935] text-white font-bold py-2 px-4 rounded-full shadow-lg transition-transform duration-300 hover:scale-105 flex items-center space-x-2 text-sm">
+                    <!-- Home Icon (SVG) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                      <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+                    </svg>
+                    <span>Main Page</span>
+                </a>
+
+                <!-- Hamburger Menu Button (Right Side) -->
+                <button id="hamburger-button" class="text-white hover:text-[#E53935] p-2 rounded-full transition duration-150 ease-in-out z-30">
+                    <!-- Menu Icon (☰) -->
+                    <svg id="menu-icon" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <!-- Close Icon (X) -->
+                    <svg id="close-icon" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Hamburger Menu Overlay/Dropdown -->
+        <!-- Fixed position, starts hidden via -translate-y-full -->
+        <div id="menu-overlay" class="fixed top-16 left-0 right-0 h-auto max-h-[80vh] overflow-y-auto bg-gray-900 shadow-xl z-10 transition-transform duration-300 ease-out transform -translate-y-full">
+            <div class="max-w-4xl mx-auto px-4 py-4 space-y-2">
+                <!-- Menu Links -->
+                <a href="#breakfast" class="block py-3 px-3 rounded-lg text-lg font-medium text-gray-200 hover:bg-[#E53935] transition-colors" onclick="toggleMenu()">Breakfast</a>
+                <a href="#main-dishes" class="block py-3 px-3 rounded-lg text-lg font-medium text-gray-200 hover:bg-[#E53935] transition-colors" onclick="toggleMenu()">Main Dishes</a>
+                <a href="#vegetarian" class="block py-3 px-3 rounded-lg text-lg font-medium text-gray-200 hover:bg-[#E53935] transition-colors" onclick="toggleMenu()">Vegetarian</a>
+                <a href="#drinks" class="block py-3 px-3 rounded-lg text-lg font-medium text-gray-200 hover:bg-[#E53935] transition-colors" onclick="toggleMenu()">Drinks</a>
+            </div>
+        </div>
+
+        <!-- Main menu content (pb-20 added for mobile padding) --><main class="max-w-4xl mx-auto p-4 md:p-8 pb-20">
+            <!-- Main title moved here to retain restaurant information --><div class="text-center mb-8 pt-4">
+                <!-- Main title in white --><h1 class="text-4xl font-extrabold text-white tracking-tight">Family Bar & Restaurant</h1>
+                <p class="text-lg text-gray-400 mt-1">Complete Menu (Canadian Location)</p>
+            </div>
+
+            <!-- Menu container with very dark gray background for contrast --><div id="menu-container" class="space-y-12 bg-gray-950 p-4 md:p-8 rounded-xl shadow-2xl shadow-gray-800">
+                <!-- Food and drink sections will be rendered here --></div>
+
+        </main>
+
+        <!-- Fixed Bottom Navigation Bar (NEW - Mobile/Small Screens) --><nav class="fixed bottom-0 left-0 right-0 z-50 bg-gray-950/95 backdrop-blur-sm border-t border-gray-800 shadow-t-2xl md:hidden">
+            <div class="flex justify-around items-center h-16 max-w-lg mx-auto">
+                
+                <!-- Link 1: Breakfast (Fried Egg) --><a href="#breakfast" class="nav-icon-link">
+                    <span class="text-3xl">🍳</span>
+                    <span class="text-xs font-medium uppercase tracking-wider">Breakfast</span>
+                </a>
+
+                <!-- Link 2: Main Dishes (Plate with Fork and Knife) --><a href="#main-dishes" class="nav-icon-link">
+                    <span class="text-3xl">🍽️</span>
+                    <span class="text-xs font-medium uppercase tracking-wider">Main</span>
+                </a>
+
+                <!-- Link 3: Vegetarian (Carrot) --><a href="#vegetarian" class="nav-icon-link">
+                    <span class="text-3xl">🥕</span>
+                    <span class="text-xs font-medium uppercase tracking-wider">Veggie</span>
+                </a>
+
+                <!-- Link 4: Drinks (Cocktail Glass) --><a href="#drinks" class="nav-icon-link">
+                    <span class="text-3xl">🍸</span>
+                    <span class="text-xs font-medium uppercase tracking-wider">Drinks</span>
+                </a>
+            </div>
+        </nav>
+    </div>
+
+    <script>
+        // --- 1. Data Definition ---
+
+        const foodItems = [
+            // --- BREAKFAST SECTION ---
+            { name: "FUL", price: "12.00", ingredients: "Fava beans, green onions, tomatoes, green chilli peppers, peanut butter with egg", section: "Breakfast", category: "breakfast", imageUrl: "https://i.imgur.com/q6dMILM.png" },
+            { name: "KICHA FITFIT", price: "13.00", ingredients: "Thin bread (kicha) simmered with cooked onion, tomato sauce. Available without meat ($13.00) or with meat ($15.00)", section: "Breakfast", category: "breakfast", imageUrl: "https://i.imgur.com/glzsK2s.jpeg" },
+            { name: "FATTA", price: "12.00", ingredients: "Fresh bread bits, tossed in a pan with silsi sauce made of onions, tomatoes, peppers, garlic, and yogurt on top. Available without meat ($12.00) or with meat ($14.00)", section: "Breakfast", category: "breakfast", imageUrl: "https://i.imgur.com/9tqjpmt.jpeg" },
+            { name: "HATSAR SILSI", price: "10.00", ingredients: "A dipping sauce type. Onions, tomatoes, peppers, garlic. Pan fried in a berbere sauce. Available plain ($10.00) or with egg ($13.00)", section: "Breakfast", category: "breakfast", imageUrl: "https://i.imgur.com/xFtYW5h.jpeg" },
+            { name: "EGG SANDWICH", price: "10.00", ingredients: "Two egg omelet with tomatoes, onions and peppers in a bun", section: "Breakfast", category: "breakfast", imageUrl: "https://i.imgur.com/htXYSwi.jpeg" },
+            { name: "FRITATA", price: "11.00", ingredients: "Three eggs, scrambled with onions, tomatoes and green chili peppers. Served with buns", section: "Breakfast", category: "breakfast", imageUrl: "https://i.imgur.com/tHobdXa.jpeg" },
+            { name: "FRENCH FRIES", price: "6.50", ingredients: "Classic crispy french fries", section: "Breakfast", category: "breakfast", imageUrl: "https://i.imgur.com/sj5twwA.jpeg" },
+            { name: "CHICKEN WINGS", price: "8.00", ingredients: "6 Chicken wings ($8.00), 8 Chicken wings ($10.00), or 12 Chicken wings ($15.00)", section: "Breakfast", category: "breakfast", imageUrl: "https://i.imgur.com/vsyXpAB.jpeg" },
+            { name: "CHICKEN AND FRIES", price: "10.00", ingredients: "Chicken pieces served with french fries", section: "Breakfast", category: "breakfast", imageUrl: "https://i.imgur.com/eDrhNUh.jpeg" },
+            
+            // --- MAIN DISHES SECTION ---
+            { name: "BEEF TIBSI", price: "20.00", ingredients: "Tender beef tips, pan fried with onions, peppers and herbs. Mild or spicy hot", section: "Main Dishes", category: "main-dishes", imageUrl: "https://i.imgur.com/6bOAIWn.jpeg" },
+            { name: "CHA-CHA", price: "22.00", ingredients: "Tender lamb pieces with some bone, seared on a hot skillet with onions, peppers and garlic", section: "Main Dishes", category: "main-dishes", imageUrl: "https://i.imgur.com/PN22pC4.jpeg" },
+            { name: "LAMB TIBSI", price: "22.00", ingredients: "Tender lamb pieces, pan fired with onions, peppers tomatoes and herbs", section: "Main Dishes", category: "main-dishes", imageUrl: "https://i.imgur.com/HOsjbx5.jpeg" },
+            { name: "DULET", price: "18.00", ingredients: "Finely chopped lamb tripe & liver, tossed in a hot skillet with garlic, onions and spiced butter. Lightly seasoned with mitmita", section: "Main Dishes", category: "main-dishes", imageUrl: "https://i.imgur.com/YKAULeU.jpeg" },
+            { name: "DORO WOT", price: "20.00", ingredients: "Spicy chicken stew, simmered in a buttery berbere sauce. Served with hard boiled egg and cottage cheese", section: "Main Dishes", category: "main-dishes", imageUrl: "https://i.imgur.com/HmlyvXJ.jpeg" },
+            { name: "KITFO", price: "18.00", ingredients: "Very lean, finely chopped beef, mitmita infused with spice butter. Rare or medium. A side of cottage cheese", section: "Main Dishes", category: "main-dishes", imageUrl: "https://i.imgur.com/etjkBp7.jpeg" },
+            { name: "QUANTA FIRFIR", price: "18.00", ingredients: "Cured and dried beef stewed in a berbere sauce, mixed with injera pieces", section: "Main Dishes", category: "main-dishes", imageUrl: "https://i.imgur.com/xGbgBcv.jpeg" },
+            { name: "KIKIL", price: "18.00", ingredients: "Chunky lamb with bone, slow simmered in a thin flavourful sauce", section: "Main Dishes", category: "main-dishes", imageUrl: "https://i.imgur.com/YiPFBcX.jpeg" },
+            { name: "KABERTO", price: "22.00", ingredients: "Chunky meat with bone stew infused with berbere and herbs", section: "Main Dishes", category: "main-dishes", imageUrl: "https://i.imgur.com/2m6KwW7.jpeg" },
+            { name: "ZIGHNI", price: "20.00", ingredients: "Beef stew, infused with berbere and herbs", section: "Main Dishes", category: "main-dishes", imageUrl: "https://i.imgur.com/Rk7eMn1.jpeg" },
+            { name: "SPAGHETTI", price: "15.00", ingredients: "Flavorful meat sauce, African style spaghetti", section: "Main Dishes", category: "main-dishes", imageUrl: "https://i.imgur.com/uIe5dtG.jpeg" },
+            { name: "SPECIAL FAMILY COMBO", price: "35.00", ingredients: "Combination of Key wot, Doro wot, White tibs, Alicha, Gomen and salad.", section: "Main Dishes", category: "main-dishes", imageUrl: "https://i.imgur.com/qx3leiI.jpeg" },
+
+            // --- VEGETARIAN SECTION ---
+            { name: "SHIRO", price: "15.00", ingredients: "Spiced chickpea flour, simmered with herbs and infused with berbere", section: "Vegetarian", category: "vegetarian", imageUrl: "https://i.imgur.com/ZNjnM6F.jpeg" },
+            { name: "LENTIL", price: "14.00", ingredients: "Split lentil, slow cooked with temuric and herbs served with injera", section: "Vegetarian", category: "vegetarian", imageUrl: "https://i.imgur.com/ZPiRXbB.jpeg" },
+            { name: "RICE", price: "14.00", ingredients: "Long grain rice, mixed with herbs and sauce. Vegetarian or Non-Vegetarian options available.", section: "Vegetarian", category: "vegetarian", imageUrl: "https://i.imgur.com/c34PRxw.jpeg" },
+            { name: "SPECIAL BEYAYNETU", price: "25.00", ingredients: "A combination of 6 vegetarian dishes: Shiro, Kikk, Birsin, Cabbage, Spinach and Beets", section: "Vegetarian", category: "vegetarian", imageUrl: "https://i.imgur.com/BRR5hZc.jpeg" },
+            { name: "VEGETARIAN SPAGHETTI", price: "13.00", ingredients: "Flavourful tomato & garlic sauce, African style spaghetti", section: "Vegetarian", category: "vegetarian", imageUrl: "https://i.imgur.com/i2FziaQ.jpeg" },
+            { name: "Regular Salad", price: "15.00", ingredients: "Tomato, red onion, green pepper, cucumber", section: "Vegetarian", category: "vegetarian", imageUrl: "https://i.imgur.com/pDySCS9.jpeg" },
+        ];
+
+        // --- DRINK SECTIONS (Updated Hot Drinks and Coffee section added back) ---
+        const drinkSections = [
+            {
+                name: "Hot Drinks", category: "drinks", id: "hot-drinks", imagePath: "https://i.imgur.com/fbV05ef.jpeg", items: [
+                    { name: "Coffee", price: "3.00", description: "Freshly brewed standard coffee." },
+                    { name: "Cappuccino", price: "3.00", description: "Espresso with steamed milk foam." },
+                    { name: "Machiato", price: "3.00", description: "Espresso with a dash of milk." },
+                    { name: "Espresso", price: "3.00", description: "Strong shot of concentrated coffee." },
+                    { name: "Tea", price: "3.00", description: "Classic hot tea infusion." },
+                ]
+            },
+            {
+                name: "Traditional Coffee", category: "drinks", id: "traditional-coffee", imagePath: "https://i.imgur.com/Njefr4W.jpeg", items: [
+                    { name: "Traditional coffee", price: "15.00", description: "Specialty coffee preparation from the region." },
+                ]
+            },
+            {
+                name: "Non-Alcoholic", category: "drinks", id: "non-alcoholic", imagePath: "https://i.imgur.com/3Ob4HQA.jpeg", items: [
+                    { name: "Bottle Water", price: "1.50", description: "Standard bottled water." },
+                    { name: "Pop/ Soft Drink", price: "2.00", description: "Canned or fountain soda (Cola, Lemon-Lime, etc.)." },
+                    { name: "Red Bull", price: "4.00", description: "Energy drink." },
+                    { name: "Tea", price: "3.50", description: "Iced tea or specialty hot tea." },
+                    { name: "Small bottle Cola/ Fanta", price: "4.00", description: "Small bottle of Coke or Fanta." },
+                    { name: "Perier", price: "4.00", description: "Sparkling mineral water." },
+                    { name: "Small Mango Juice", price: "4.00", description: "Small bottled or packaged mango juice." },
+                ]
+            },
+            // --- SHISHA SECTION ---
+            {
+                name: "Shisha (Hookah)", category: "drinks", id: "shisha", imagePath: "https://i.imgur.com/dDQyuIq.jpeg", items: [
+                    { name: "Double Apple", price: "20.00", description: "Classic sweet and tart apple flavor." },
+                    { name: "Mint", price: "20.00", description: "Refreshing cool mint flavor." },
+                    { name: "Orange Mint", price: "20.00", description: "A balanced citrus and cool mint mix." },
+                    { name: "Gum Mint", price: "20.00", description: "Sweet chewing gum flavor with a minty finish." },
+                    { name: "Lemon Mint", price: "20.00", description: "Tangy lemon flavor combined with cool mint." },
+                ]
+            },
+            {
+                name: "Juices and Fresh Waters", category: "drinks", id: "juices", imagePath: "https://i.imgur.com/R3se5jQ.jpeg", items: [
+                    { name: "Banana", price: "8.50", description: "Freshly blended banana juice." },
+                    { name: "Avocado", price: "8.50", description: "Natural avocado smoothie." },
+                    { name: "Mango", price: "8.50", description: "Refreshing natural mango juice." },
+                    { name: "Papaya", price: "8.50", description: "Natural papaya juice." },
+                    { name: "Mix", price: "10.00", description: "Selection of mixed fresh fruits." },
+                ]
+            },
+            {
+                name: "Wines", category: "drinks", id: "wines", imagePath: "https://i.imgur.com/D2zfJop.jpeg", items: [
+                    { name: "Red Wine (750ml/12.5% Alc)", price: "40.00", description: "Bottle of Red Wine." },
+                    { name: "White Wine (750ml/12.5% Alc)", price: "40.00", description: "Bottle of White Wine." },
+                    { name: "Red Wine Glass (6.0 oz)", price: "9.00", description: "Glass of Red Wine." },
+                    { name: "White Wine Glass (6.0 oz)", price: "9.00", description: "Glass of White Wine." },
+                ]
+            },
+            {
+                name: "Beers", category: "drinks", id: "beers", imagePath: "https://i.imgur.com/eSIspW4.jpeg", items: [
+                    { name: "Heineken", price: "6.20", description: "Lager. (5% Alc) 330 ml." },
+                    { name: "Stella", price: "6.20", description: "Ale. (5% Alc) 330 ml." },
+                    { name: "Budweiser", price: "6.20", description: "Lager. (5% Alc) 341 ml." },
+                    { name: "Guinness", price: "6.20", description: "Stout. (5% Alc) 330 ml." },
+                    { name: "Canadian", price: "6.20", description: "Lager. (5% Alc) 341 ml." },
+                    { name: "Corona", price: "6.20", description: "Lager. (4.6% Alc) 330 ml." },
+                    { name: "Miller", price: "6.20", description: "Lager. (4.7% Alc) 355 ml." },
+                    { name: "Asmara", price: "6.20", description: "Lager. (5% Alc) 355 ml." },
+                ]
+            },
+            {
+                name: "Shots", category: "drinks", id: "shots", imagePath: "https://i.imgur.com/Yv90oK7.jpeg", items: [
+                    { name: "Henessey shot", price: "7.00", description: "Cognac shot (1.0 oz)." },
+                    { name: "Black Label shot", price: "7.00", description: "Whisky shot (1.0 oz)." },
+                    { name: "Tequila Shot", price: "7.00", description: "Standard Tequila shot (1.0 oz)." },
+                    { name: "Vodka Shot", price: "7.00", description: "Standard Vodka shot (1.0 oz)." },
+                ]
+            },
+            {
+                name: "Alcohol Bottles", category: "drinks", id: "alcohol-bottles", imagePath: "https://i.imgur.com/eevjLIo.jpeg", items: [
+                    { name: "The Hennessy", price: "160.00", description: "Cognac (750ml / 40% Alc)." },
+                    { name: "Grey Goose", price: "160.00", description: "Premium Vodka (750ml / 40% Alc)." },
+                    { name: "Johnny Walker Red", price: "160.00", description: "Scotch Whisky (1.14l / 40% Alc)." },
+                    { name: "Johnny Walker Black", price: "180.00", description: "Premium Scotch Whisky (1.14l / 40% Alc)." },
+                ]
+            },
+        ];
+
+        // --- 2. Rendering Functions (Logic adjusted for English names) ---
+
+        /**
+         * Creates the linear HTML block for a single food item.
+         * @param {Object} item - The food item object.
+         * @returns {string} HTML for the food item.
+         */
+        function createFoodCard(item) {
+            // Generates a unique placeholder image URL based on the dish name
+            const placeholderText = item.name.length > 15 ? item.name.substring(0, 12) + '...' : item.name;
+            // Placeholder in Vibrant Red
+            const defaultImageUrl = `https://placehold.co/120x120/E53935/ffffff?text=${encodeURIComponent(placeholderText.replace(/\s/g, '+'))}`;
+            
+            // Use the provided URL if available, otherwise use the generated placeholder
+            const effectiveImageUrl = item.imageUrl || defaultImageUrl;
+
+
+            return `
+                <div class="item-line group">
+                    <!-- Text Content (Name, Ingredients, Price) --><div class="text-content">
+                        <!-- Dish name in white, hover in Vibrant Red --><h3 class="text-xl md:text-2xl font-bold text-white group-hover:text-[#E53935] transition-colors leading-tight">${item.name}</h3>
+                        
+                        <!-- Container for Ingredients and Price --><div class="flex justify-between items-center mt-1">
+                            <!-- Ingredients and Price in Light Gray/Gray 400 --><p class="text-sm md:text-base text-gray-400 italic max-w-full">${item.ingredients}</p>
+                            <!-- Price at the end, smaller and gray --><span class="text-lg font-bold text-gray-400 ml-4 flex-shrink-0 leading-tight">$${item.price}</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Image (aligned right) --><div class="image-container w-24 h-24 md:w-28 md:h-28">
+                        <img class="w-full h-full object-cover rounded-lg shadow-md transition transform group-hover:scale-105 duration-300" 
+                             src="${effectiveImageUrl}" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/120x120/E53935/ffffff?text=Dish';" 
+                             alt="Image of ${item.name}">
+                    </div>
+                </div>
+            `;
+        }
+
+        /**
+         * Creates the HTML block for a drink subsection.
+         * @param {Object} section - The drink subsection object.
+         * @returns {string} HTML for the drink subsection.
+         */
+        function createDrinkSection(section) {
+            let effectiveImageUrl;
+            // Check if imagePath is a direct URL or just text for a placeholder
+            const isImageUrl = section.imagePath && (section.imagePath.startsWith('http') || section.imagePath.startsWith('blob'));
+
+            if (isImageUrl) {
+                effectiveImageUrl = section.imagePath; // Use the direct URL
+            } else {
+                // Generates a placeholder image URL for the section, now in Vibrant Red
+                const placeholderText = section.imagePath || section.name;
+                effectiveImageUrl = `https://placehold.co/600x400/E53935/ffffff?text=${encodeURIComponent(placeholderText.replace(/\s/g, '+'))}`;
+            }
+
+            // Renders the items in the subsection
+            const drinkItemsHtml = section.items.map(item => `
+                <li class="flex justify-between items-center border-b border-dashed border-gray-800 py-3 transition-colors hover:bg-gray-800 rounded-sm px-2 -mx-2">
+                    <div class="flex-1 pr-4">
+                        <!-- Drink name in White --><p class="text-lg font-semibold text-white">${item.name}</p>
+                        <!-- Description in Light Gray --><p class="text-sm text-gray-400 italic">${item.description || 'Standard Beverage.'}</p>
+                    </div>
+                    <!-- Price at the end, smaller and Light Gray --><span class="text-base md:text-lg font-bold text-gray-400 flex-shrink-0">$${item.price}</span>
+                </li>
+            `).join('');
+
+            return `
+                <div class="mb-8" id="${section.id}">
+                    <!-- Drink subsection image --><div class="w-full h-48 md:h-64 overflow-hidden rounded-xl shadow-lg mb-4">
+                        <img class="w-full h-full object-cover object-center" 
+                             src="${effectiveImageUrl}" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/E53935/ffffff?text=Drink Placeholder';"
+                             alt="Image of ${section.name}">
+                    </div>
+
+                    <!-- Subsection title in White --><h3 class="text-2xl font-bold text-white mb-4 pb-2 border-b border-gray-700">${section.name}</h3>
+                    <ul class="divide-y divide-gray-800">
+                        ${drinkItemsHtml}
+                    </ul>
+                </div>
+            `;
+        }
+
+        /**
+         * Renders a complete menu section (e.g., Breakfast).
+         * @param {string} title - Main title of the section.
+         * @param {string} id - ID for anchor navigation.
+         * @param {Array<Object>} items - Array of dishes or subsections.
+         * @param {boolean} isDrinks - Indicates if it's the drinks section.
+         * @returns {string} Complete HTML for the section.
+         */
+        function renderSection(title, id, items, isDrinks = false) {
+            let contentHtml = '';
+            
+            if (isDrinks) {
+                // For Drinks, render each subsection
+                contentHtml = items.map(item => createDrinkSection(item)).join('');
+            } else {
+                // For Food, render the dishes linearly
+                contentHtml = items.map(item => createFoodCard(item)).join('');
+                // Wrap dishes in a container for the full border
+                contentHtml = `<div class="divide-y divide-gray-800">${contentHtml}</div>`;
+            }
+
+            return `
+                <section id="${id}" class="pt-10 mb-8">
+                    <!-- Section title in White with a Vibrant Red bottom border --><h2 class="text-3xl font-extrabold text-white mb-8 text-center border-b-2 border-[#E53935] pb-3 tracking-wide">${title}</h2>
+                    ${contentHtml}
+                    <div class="section-divider mt-10"></div>
+                </section>
+            `;
+        }
+
+        /**
+         * Main function to build and display the menu.
+         */
+        function renderMenu() {
+            const container = document.getElementById('menu-container');
+            let menuHtml = '';
+
+            // 1. Food Sections
+            const sections = [
+                { title: "Breakfast", id: "breakfast", items: foodItems.filter(i => i.category === 'breakfast') },
+                { title: "Main Dishes", id: "main-dishes", items: foodItems.filter(i => i.category === 'main-dishes') },
+                { title: "Vegetarian Dishes", id: "vegetarian", items: foodItems.filter(i => i.category === 'vegetarian') },
+            ];
+
+            sections.forEach(section => {
+                menuHtml += renderSection(section.title, section.id, section.items);
+            });
+
+            // 2. Drinks Section
+            menuHtml += renderSection("Drinks", "drinks", drinkSections, true);
+            
+            container.innerHTML = menuHtml;
+        }
+
+        // --- 3. Menu Toggle Logic and Initialization ---
+        
+        let isMenuOpen = false;
+
+        function toggleMenu() {
+            const overlay = document.getElementById('menu-overlay');
+            const menuIcon = document.getElementById('menu-icon');
+            const closeIcon = document.getElementById('close-icon');
+            
+            isMenuOpen = !isMenuOpen;
+
+            if (isMenuOpen) {
+                // Show menu: remove -translate-y-full, add translate-y-0
+                overlay.classList.remove('-translate-y-full');
+                overlay.classList.add('translate-y-0');
+                menuIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+            } else {
+                // Hide menu: remove translate-y-0, add -translate-y-full
+                overlay.classList.remove('translate-y-0');
+                overlay.classList.add('-translate-y-full');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            }
+        }
+        
+        window.onload = function() {
+            renderMenu();
+            // Attach toggle listener to the hamburger button
+            document.getElementById('hamburger-button').addEventListener('click', toggleMenu);
+        };
+    </script>
+</body>
+</html>
